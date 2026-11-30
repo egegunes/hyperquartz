@@ -1,6 +1,7 @@
 import { QuartzConfig } from "./quartz/cfg"
 import * as Plugin from "./quartz/plugins"
 import * as Component from "./quartz/components"
+import { recentNotes } from "./quartz.layout"
 
 /**
  * Quartz 4 Configuration
@@ -84,7 +85,11 @@ const config: QuartzConfig = {
     filters: [Plugin.RemoveDrafts()],
     emitters: [
       Plugin.ComponentResources(),
-      Plugin.ContentPage(),
+      Plugin.ContentPage({
+        pageBody: Component.Content({
+          embeds: { "recent-posts": Component.MobileOnly(recentNotes[0]) },
+        }),
+      }),
       Plugin.FolderPage({ pageBody: Component.FolderContent({ showSubfolders: false }) }),
       Plugin.TagPage(),
       Plugin.ContentIndex({

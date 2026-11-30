@@ -2,7 +2,7 @@ import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
 import { SimpleSlug } from "./quartz/util/path"
 
-const recentNotes = [
+export const recentNotes = [
   Component.RecentNotes({
     title: "Recent Posts",
     limit: 5,
@@ -18,7 +18,7 @@ const recentNotes = [
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
   header: [],
-  afterBody: [Component.Webmentions(), ...recentNotes.map((c) => Component.MobileOnly(c))],
+  afterBody: [Component.Webmentions()],
   footer: Component.Footer({
     links: {
       RSS: "/index.xml"
