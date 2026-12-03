@@ -1,6 +1,8 @@
 ---
 title: "Now"
 ---
+Last updated: 2026-11-21
+
 *This is a /now page. Read more about /now pages at [nownownow.com](https://nownownow.com/about).*
 
 #### Doing
@@ -20,4 +22,3 @@ Illmatic (1994) by Nas
 
 <img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0271d840defb002ed3b180f7cd" />
 
-Last updated: 2026-11-21
