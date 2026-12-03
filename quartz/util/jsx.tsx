@@ -12,14 +12,14 @@ const customComponents: Components = {
   ),
 }
 
-export function htmlToJsx(fp: FilePath, tree: Node) {
+export function htmlToJsx(fp: FilePath, tree: Node, extraComponents: Components = {}) {
   try {
     return toJsxRuntime(tree as Root, {
       Fragment,
       jsx: jsx as Jsx,
       jsxs: jsxs as Jsx,
       elementAttributeNameCase: "html",
-      components: customComponents,
+      components: { ...customComponents, ...extraComponents },
     })
   } catch (e) {
     trace(`Failed to parse Markdown in \`${fp}\` into JSX`, e as Error)

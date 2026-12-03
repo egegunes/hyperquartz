@@ -29,7 +29,7 @@ export const PageContentList: QuartzComponent = ({
       {list.map((page) => {
         const permalink = resolveRelative(fileData.slug!, page.slug!)
         const tags = page.frontmatter?.tags ?? []
-        const date = page.dates && getDate(cfg, page)
+        const date = page.dates && page.frontmatter?.created && getDate(cfg, page)
 
         return (
           <li class="content-list-item">

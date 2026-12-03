@@ -1,6 +1,7 @@
 import { QuartzConfig } from "./quartz/cfg"
 import * as Plugin from "./quartz/plugins"
 import * as Component from "./quartz/components"
+import { recentNotes } from "./quartz.layout"
 
 /**
  * Quartz 4 Configuration
@@ -13,8 +14,7 @@ const config: QuartzConfig = {
     enableSPA: true,
     enablePopovers: true,
     analytics: {
-      provider: "fathom",
-      siteId: "ZSADLGKN",
+      provider: "neatstats",
     },
     locale: "en-US",
     baseUrl: "hypersubject.net",
@@ -85,7 +85,11 @@ const config: QuartzConfig = {
     filters: [Plugin.RemoveDrafts()],
     emitters: [
       Plugin.ComponentResources(),
-      Plugin.ContentPage(),
+      Plugin.ContentPage({
+        pageBody: Component.Content({
+          embeds: { "recent-posts": Component.MobileOnly(recentNotes[0]) },
+        }),
+      }),
       Plugin.FolderPage({ pageBody: Component.FolderContent({ showSubfolders: false }) }),
       Plugin.TagPage(),
       Plugin.ContentIndex({
@@ -103,6 +107,7 @@ const config: QuartzConfig = {
       // Comment out CustomOgImages to speed up build time
       Plugin.CustomOgImages(),
       Plugin.AliasRedirects(),
+      Plugin.WellKnown({ files: { neatstats: "NeatStats:d3142dfdcc3e5097" } }),
     ],
   },
 }
