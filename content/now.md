@@ -1,7 +1,7 @@
 ---
 title: "Now"
 ---
-Last updated: 2026-11-21
+Last updated: 2026-12-06
 
 *This is a /now page. Read more about /now pages at [nownownow.com](https://nownownow.com/about).*
 
@@ -10,7 +10,7 @@ Last updated: 2026-11-21
 - **Blogging**: I publish at least one blog post every week on [hypersubject.net](https://hypersubject.net/) but lately I've started publishing more frequently.
 
 #### Reading
-- _A Young Doctor's Notebook_ by Mikhail Bulgakov
+- _The Sultan of the Elephants and the Red-Bearded Lame Ant_ by Yaşar Kemal
 
 #### Travel plans
 - **February 2027**:
