@@ -88,7 +88,12 @@ permalink, and has `pageContentList.scss`):
 
 ### Truncation ("read more")
 
-Operate on each entry's `htmlAst` (hast), top-level children only:
+Operate on each entry's `htmlAst` (hast), top-level children only.
+
+First, remove the elements that the `EmailReply` (`.reply-via-email`) and
+`AIEditsLink` (`.ai-edits-link`) transformers append. Both are hidden in the
+stream (user's decision) and stay on the post's own page. Removing them first
+keeps them out of the word count.
 
 1. **Marker:** the author writes `<!-- more -->` on its own line. Because
    `rehype-raw` is in the pipeline (`ofm.ts`), it should arrive as a hast
