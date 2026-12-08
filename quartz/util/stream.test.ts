@@ -5,7 +5,9 @@ import { GlobalConfiguration } from "../cfg"
 import { QuartzPluginData } from "../plugins/vfile"
 import { FullSlug } from "./path"
 import {
+  isLinkEntry,
   isStreamEntry,
+  linkHost,
   rebaseEntry,
   streamEntries,
   streamPage,
@@ -30,9 +32,11 @@ describe("stream selection", () => {
   test("isStreamEntry", () => {
     assert(isStreamEntry(file("posts/the-beast")))
     assert(isStreamEntry(file("beats/1796562399")))
+    assert(isStreamEntry(file("links/2026-12-06-mark")))
 
     assert(!isStreamEntry(file("posts/index")))
     assert(!isStreamEntry(file("beats/index")))
+    assert(!isStreamEntry(file("links/index")))
     assert(!isStreamEntry(file("posts/ai-edits/foo")))
     assert(!isStreamEntry(file("comments/x")))
     assert(!isStreamEntry(file("about")))
@@ -44,6 +48,25 @@ describe("stream selection", () => {
     const beat = file("beats/1796562399", "2026-12-06")
     const about = file("about", "2026-12-07")
     assert.deepStrictEqual(streamEntries(cfg, [post, about, beat]), [beat, post])
+  })
+})
+
+describe("link entries", () => {
+  test("isLinkEntry needs a links/ slug and a link", () => {
+    const link = file("links/mark")
+    link.frontmatter!.link = "https://www.thinkwithmark.com/"
+    assert(isLinkEntry(link))
+    assert(!isLinkEntry(file("links/mark")))
+
+    const beat = file("beats/1796562399")
+    beat.frontmatter!.link = "https://example.com"
+    assert(!isLinkEntry(beat))
+  })
+
+  test("linkHost drops www. and tolerates bad urls", () => {
+    assert.strictEqual(linkHost("https://www.thinkwithmark.com/"), "thinkwithmark.com")
+    assert.strictEqual(linkHost("https://anildash.com/2012/12/13/x/"), "anildash.com")
+    assert.strictEqual(linkHost("not a url"), undefined)
   })
 })
 

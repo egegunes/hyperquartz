@@ -8,6 +8,7 @@ import { QuartzPluginData } from "../vfile"
 import { toHtml } from "hast-util-to-html"
 import { write } from "./helpers"
 import { i18n } from "../../i18n"
+import { isLinkEntry } from "../../util/stream"
 
 export type ContentIndexMap = Map<FullSlug, ContentDetails>
 export type ContentDetails = {
@@ -109,6 +110,11 @@ function generateRSSFeed(
   </rss>`
 }
 
+function linkPreamble(data: QuartzPluginData): string {
+  if (!isLinkEntry(data)) return ""
+  return `<p><a href="${escapeHTML(data.frontmatter!.link!)}">${escapeHTML(data.frontmatter!.title)}</a></p>`
+}
+
 export const ContentIndex: QuartzEmitterPlugin<Partial<Options>> = (opts) => {
   opts = { ...defaultOptions, ...opts }
   return {
@@ -129,7 +135,7 @@ export const ContentIndex: QuartzEmitterPlugin<Partial<Options>> = (opts) => {
             tags: file.data.frontmatter?.tags ?? [],
             content: file.data.text ?? "",
             richContent: opts?.rssFullHtml
-              ? toHtml(tree as Root, { allowDangerousHtml: true })
+              ? linkPreamble(file.data) + toHtml(tree as Root, { allowDangerousHtml: true })
               : undefined,
             date: date,
             description: file.data.description ?? "",

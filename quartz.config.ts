@@ -100,7 +100,8 @@ const config: QuartzConfig = {
           ((data.relativePath?.startsWith("posts/") &&
             data.slug! !== "posts/index" &&
             !data.slug!.startsWith("posts/ai-edits/")) ||
-            (data.relativePath?.startsWith("beats/") && data.slug! !== "beats/index")) &&
+            (data.relativePath?.startsWith("beats/") && data.slug! !== "beats/index") ||
+            (data.relativePath?.startsWith("links/") && data.slug! !== "links/index")) &&
           data.frontmatter?.rss !== false,
         rssLinkParams: "utm_source=rss&utm_medium=rss&utm_campaign=rss",
       }),

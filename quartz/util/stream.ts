@@ -15,7 +15,21 @@ export function isStreamEntry(f: QuartzPluginData): boolean {
   if (slug.startsWith("posts/")) {
     return slug !== "posts/index" && !slug.startsWith("posts/ai-edits/")
   }
-  return slug.startsWith("beats/") && slug !== "beats/index"
+  return ["beats", "links"].some(
+    (folder) => slug.startsWith(`${folder}/`) && slug !== `${folder}/index`,
+  )
+}
+
+export function isLinkEntry(f: QuartzPluginData): boolean {
+  return (f.slug ?? "").startsWith("links/") && typeof f.frontmatter?.link === "string"
+}
+
+export function linkHost(url: string): string | undefined {
+  try {
+    return new URL(url).host.replace(/^www\./, "")
+  } catch {
+    return undefined
+  }
 }
 
 export function streamEntries(

@@ -5,6 +5,8 @@ import { PageContentList } from "./PageContentList"
 import { htmlToJsx } from "../util/jsx"
 import { concatenateResources } from "../util/resources"
 import {
+  isLinkEntry,
+  linkHost,
   rebaseEntry,
   streamEntries,
   streamPage,
@@ -33,6 +35,7 @@ export default (() => {
           {streamPage(entries, n).map((page) => {
             const permalink = href(page.slug!)
             const isPost = page.slug!.startsWith("posts/")
+            const link = isLinkEntry(page) ? page.frontmatter!.link! : undefined
             const tags = page.frontmatter?.tags ?? []
             const date = page.dates && page.frontmatter?.created && getDate(cfg, page)
             const { root, truncated } = page.htmlAst
@@ -47,6 +50,14 @@ export default (() => {
                       <a class="internal" href={permalink}>
                         {page.frontmatter?.title}
                       </a>
+                    </h2>
+                  )}
+                  {link && (
+                    <h2 class="stream-title">
+                      <a class="external" href={link}>
+                        {page.frontmatter?.title}
+                      </a>
+                      {linkHost(link) && <span class="link-host">{linkHost(link)}</span>}
                     </h2>
                   )}
                   <div class="stream-meta">
