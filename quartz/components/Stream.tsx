@@ -90,14 +90,14 @@ export default (() => {
         {count > 1 && (
           <nav class="stream-pager">
             {n > 1 ? (
-              <a class="internal newer" href={href(streamPageSlug(n - 1))}>
+              <a class="internal newer" data-no-popover="true" href={href(streamPageSlug(n - 1))}>
                 ← newer
               </a>
             ) : (
               <span />
             )}
             {n < count && (
-              <a class="internal older" href={href(streamPageSlug(n + 1))}>
+              <a class="internal older" data-no-popover="true" href={href(streamPageSlug(n + 1))}>
                 older →
               </a>
             )}

@@ -152,6 +152,19 @@ describe("truncateEntry", () => {
     assert.strictEqual(truncated, false)
   })
 
+  test("dropping only the footnotes section is not a truncation", () => {
+    const footnotes: RootContent = {
+      type: "element",
+      tagName: "section",
+      properties: { dataFootnotes: true, className: ["footnotes"] },
+      children: [{ type: "text", value: words(30) }],
+    }
+    const input = root(p(150), footnotes)
+    const { root: out, truncated } = truncateUnchanged(input)
+    assert.deepStrictEqual(out.children, input.children.slice(0, 1))
+    assert.strictEqual(truncated, false)
+  })
+
   test("plugin lines do not count toward the limit", () => {
     const { truncated } = truncateUnchanged(root(p(145), p(20, ["reply-via-email"])))
     assert.strictEqual(truncated, false)
@@ -172,6 +185,12 @@ describe("rebaseEntry", () => {
           {
             type: "element",
             tagName: "a",
+            properties: { href: "#user-content-fn-1" },
+            children: [],
+          },
+          {
+            type: "element",
+            tagName: "a",
             properties: { href: "https://example.com/a" },
             children: [],
           },
@@ -187,11 +206,13 @@ describe("rebaseEntry", () => {
       const out = rebaseEntry(original, "posts/foo" as FullSlug, pageSlug as FullSlug)
       assert.deepStrictEqual(original, before)
 
-      const [a, img, ext] = (out.children[0] as any).children
+      const [a, img, fn, ext] = (out.children[0] as any).children
       const base = "https://h/" + pageSlug
       assert.strictEqual(new URL(a.properties.href, base).pathname, "/beats/x")
       assert.strictEqual(new URL(img.properties.src, base).pathname, "/posts/img.png")
       assert.strictEqual(ext.properties.href, "https://example.com/a")
+      const fnUrl = new URL(fn.properties.href, base)
+      assert.strictEqual(fnUrl.pathname + fnUrl.hash, "/posts/foo#user-content-fn-1")
     })
   }
 })

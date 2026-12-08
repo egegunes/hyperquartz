@@ -36,6 +36,10 @@
 
     & > a.internal {
       background-color: transparent;
+      text-decoration: underline;
+      text-decoration-color: var(--tertiary);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 2px;
     }
   }
 }

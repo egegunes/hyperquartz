@@ -3,7 +3,7 @@ import { toString } from "hast-util-to-string"
 import { GlobalConfiguration } from "../cfg"
 import { QuartzPluginData } from "../plugins/vfile"
 import { byDateAndAlphabetical } from "../components/PageList"
-import { FullSlug, normalizeHastElement } from "./path"
+import { FullSlug, normalizeHastElement, resolveRelative } from "./path"
 
 export const STREAM_PAGE_SIZE = 10
 export const READ_MORE_WORDS = 150
@@ -60,7 +60,12 @@ function isMoreMarker(node: RootContent): boolean {
   return node.type === "comment" && node.value.trim() === "more"
 }
 
+function isFootnotes(node: RootContent): boolean {
+  return node.type === "element" && node.properties?.dataFootnotes !== undefined
+}
+
 function isVisible(node: RootContent): boolean {
+  if (isFootnotes(node)) return false
   return node.type === "element" || (node.type === "text" && node.value.trim() !== "")
 }
 
@@ -89,11 +94,26 @@ export function truncateEntry(
   }
 }
 
+// in-page anchors (footnotes, headings) point into the entry's own page
+function rebaseAnchors(el: Element, permalink: string) {
+  const href = el.properties?.href
+  if (typeof href === "string" && href.startsWith("#")) {
+    el.properties.href = permalink + href
+  }
+  for (const child of el.children) {
+    if (child.type === "element") rebaseAnchors(child, permalink)
+  }
+}
+
 export function rebaseEntry(root: Root, entrySlug: FullSlug, pageSlug: FullSlug): Root {
+  const permalink = resolveRelative(pageSlug, entrySlug)
   return {
     ...root,
-    children: root.children.map((node) =>
-      node.type === "element" ? normalizeHastElement(node as Element, pageSlug, entrySlug) : node,
-    ),
+    children: root.children.map((node) => {
+      if (node.type !== "element") return node
+      const el = normalizeHastElement(node as Element, pageSlug, entrySlug)
+      rebaseAnchors(el, permalink)
+      return el
+    }),
   }
 }
