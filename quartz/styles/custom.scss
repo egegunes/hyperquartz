@@ -690,3 +690,21 @@ header:empty {
     margin: 0;
   }
 }
+
+// keep photos from overwhelming the text, in the stream and on post/beat pages
+.stream .content-list-body img,
+body[data-slug^="posts/"] article img,
+body[data-slug^="beats/"] article img {
+  display: block;
+  max-width: 100%;
+  max-height: 24rem;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+}
+
+.stream .content-list-body figcaption,
+body[data-slug^="posts/"] article figcaption,
+body[data-slug^="beats/"] article figcaption {
+  text-align: center;
+}
