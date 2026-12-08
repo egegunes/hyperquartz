@@ -1,9 +1,14 @@
+import { Element, Root, RootContent } from "hast"
+import { toString } from "hast-util-to-string"
 import { GlobalConfiguration } from "../cfg"
 import { QuartzPluginData } from "../plugins/vfile"
 import { byDateAndAlphabetical } from "../components/PageList"
-import { FullSlug } from "./path"
+import { FullSlug, normalizeHastElement } from "./path"
 
 export const STREAM_PAGE_SIZE = 10
+export const READ_MORE_WORDS = 150
+
+const HIDDEN_CLASSES = ["reply-via-email", "ai-edits-link"]
 
 export function isStreamEntry(f: QuartzPluginData): boolean {
   const slug = f.slug ?? ""
@@ -43,4 +48,52 @@ export function isStreamPage(slug: FullSlug): boolean {
 export function streamPage(entries: QuartzPluginData[], n: number): QuartzPluginData[] {
   const start = (n - 1) * STREAM_PAGE_SIZE
   return entries.slice(start, start + STREAM_PAGE_SIZE)
+}
+
+function isHidden(node: RootContent): boolean {
+  if (node.type !== "element") return false
+  const classes = node.properties?.className
+  return Array.isArray(classes) && classes.some((c) => HIDDEN_CLASSES.includes(String(c)))
+}
+
+function isMoreMarker(node: RootContent): boolean {
+  return node.type === "comment" && node.value.trim() === "more"
+}
+
+function isVisible(node: RootContent): boolean {
+  return node.type === "element" || (node.type === "text" && node.value.trim() !== "")
+}
+
+function wordCount(node: RootContent): number {
+  return toString(node)
+    .split(/\s+/)
+    .filter((w) => w !== "").length
+}
+
+export function truncateEntry(
+  root: Root,
+  limit = READ_MORE_WORDS,
+): { root: Root; truncated: boolean } {
+  const children = root.children.filter((node) => !isHidden(node))
+
+  let cut = children.findIndex(isMoreMarker)
+  if (cut === -1) {
+    let words = 0
+    cut = children.findIndex((node) => (words += wordCount(node)) >= limit)
+    cut = cut === -1 ? children.length : cut + 1
+  }
+
+  return {
+    root: { ...root, children: children.slice(0, cut) },
+    truncated: children.slice(cut).some((node) => !isMoreMarker(node) && isVisible(node)),
+  }
+}
+
+export function rebaseEntry(root: Root, entrySlug: FullSlug, pageSlug: FullSlug): Root {
+  return {
+    ...root,
+    children: root.children.map((node) =>
+      node.type === "element" ? normalizeHastElement(node as Element, pageSlug, entrySlug) : node,
+    ),
+  }
 }
