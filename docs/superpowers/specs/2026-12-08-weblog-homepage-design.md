@@ -92,8 +92,8 @@ Operate on each entry's `htmlAst` (hast), top-level children only:
 
 1. **Marker:** the author writes `<!-- more -->` on its own line. Because
    `rehype-raw` is in the pipeline (`ofm.ts`), it should arrive as a hast
-   `comment` node with value ` more `. The builder should verify the node
-   type. If the marker is present, keep the top-level children before it and
+   `comment` node. Match `more` ignoring whitespace: at least one post
+   ("digital communities i found in the wild") already uses `<!--more-->`. If the marker is present, keep the top-level children before it and
    drop the rest.
 2. **Fallback:** without a marker, walk the top-level children and accumulate
    the word count of their text. Stop after the first child that brings the
@@ -153,6 +153,13 @@ The exact wording of the intro line is the user's to adjust.
 
 New `content/links.md` receives everything below the old recent-posts embed,
 unchanged: Blogroll, Link me!, Webrings and 88x31 buttons.
+
+### Relative links inside entries (builder's call, from review)
+
+Each entry's `htmlAst` has links and image `src`s resolved relative to the
+entry's own slug. They work on `/page/N` by accident of depth but break on `/`.
+Rewrite them relative to the page that renders the stream, so page 1 and
+`/page/N` behave the same.
 
 ## Left to the builder
 
