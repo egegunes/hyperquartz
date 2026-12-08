@@ -32,6 +32,7 @@ export default (() => {
         <ul class="content-list">
           {streamPage(entries, n).map((page) => {
             const permalink = href(page.slug!)
+            const isPost = page.slug!.startsWith("posts/")
             const tags = page.frontmatter?.tags ?? []
             const date = page.dates && page.frontmatter?.created && getDate(cfg, page)
             const { root, truncated } = page.htmlAst
@@ -41,7 +42,7 @@ export default (() => {
             return (
               <li class="content-list-item">
                 <article>
-                  {page.slug!.startsWith("posts/") && (
+                  {isPost && (
                     <h2 class="stream-title">
                       <a class="internal" href={permalink}>
                         {page.frontmatter?.title}
@@ -49,11 +50,14 @@ export default (() => {
                     </h2>
                   )}
                   <p class="meta">
-                    {date && (
-                      <a href={permalink} class="internal permalink">
+                    {date &&
+                      (isPost ? (
                         <Date date={date} locale={cfg.locale} />
-                      </a>
-                    )}
+                      ) : (
+                        <a href={permalink} class="internal permalink">
+                          <Date date={date} locale={cfg.locale} />
+                        </a>
+                      ))}
                   </p>
                   <div class="content-list-body">
                     {root
