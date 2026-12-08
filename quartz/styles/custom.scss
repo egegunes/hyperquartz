@@ -673,3 +673,20 @@ body[data-slug^="page/"] {
 header:empty {
   display: none;
 }
+
+// rows of 88x31 buttons
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 1rem 0;
+
+  & > a {
+    line-height: 0;
+  }
+
+  & img {
+    display: block;
+    margin: 0;
+  }
+}
