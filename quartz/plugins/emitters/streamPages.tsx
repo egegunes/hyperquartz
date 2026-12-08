@@ -6,7 +6,7 @@ import { pageResources, renderPage } from "../../components/renderPage"
 import { QuartzPluginData, defaultProcessedContent } from "../vfile"
 import { FullPageLayout } from "../../cfg"
 import { pathToRoot } from "../../util/path"
-import { defaultListPageLayout, sharedPageComponents } from "../../../quartz.layout"
+import { defaultStreamPageLayout, sharedPageComponents } from "../../../quartz.layout"
 import { Stream } from "../../components"
 import { write } from "./helpers"
 import { BuildCtx } from "../../util/ctx"
@@ -44,9 +44,7 @@ async function processStreamPage(
 export const StreamPages: QuartzEmitterPlugin = () => {
   const opts: FullPageLayout = {
     ...sharedPageComponents,
-    ...defaultListPageLayout,
-    left: [],
-    right: [],
+    ...defaultStreamPageLayout,
     pageBody: Stream(),
   }
 

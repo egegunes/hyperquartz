@@ -611,10 +611,10 @@ pre > code mark[data-chars-id] {
   }
 }
 
-.page-listing li.section-li>.section .meta {
-    opacity: .6;
-    margin: 0px 1em 0px 0px;
-    min-width: max-content;
+.page-listing li.section-li > .section .meta {
+  opacity: 0.6;
+  margin: 0px 1em 0px 0px;
+  min-width: max-content;
 }
 
 // "Reply to this post via email" link appended to every post by the
@@ -641,4 +641,34 @@ p.ai-edits-link {
     color: var(--gray);
     text-decoration: none;
   }
+}
+
+// the homepage and /page/N are the stream: one centered column, no sidebars
+body[data-slug="index"],
+body[data-slug^="page/"] {
+  & .page > #quartz-body {
+    display: block;
+    max-width: $pageWidth;
+    margin: 0 auto;
+    padding: 0 1rem;
+
+    & > .sidebar {
+      display: none;
+    }
+
+    & header > .flex-component {
+      flex: 1;
+    }
+
+    & .center,
+    & footer {
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+}
+
+// the stream's top row renders nothing elsewhere, leaving an empty <header>
+header:empty {
+  display: none;
 }
