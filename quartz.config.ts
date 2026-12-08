@@ -91,6 +91,7 @@ const config: QuartzConfig = {
       }),
       Plugin.FolderPage({ pageBody: Component.FolderContent({ showSubfolders: false }) }),
       Plugin.TagPage(),
+      Plugin.StreamPages(),
       Plugin.ContentIndex({
         enableSiteMap: true,
         enableRSS: true,
