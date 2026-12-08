@@ -24,6 +24,7 @@ import Comments from "./Comments"
 import Webmentions from "./Webmentions"
 import Flex from "./Flex"
 import ConditionalRender from "./ConditionalRender"
+import Stream from "./Stream"
 
 export {
   ArticleTitle,
@@ -52,4 +53,5 @@ export {
   Webmentions,
   Flex,
   ConditionalRender,
+  Stream,
 }

@@ -1,0 +1,28 @@
+.stream {
+  & h2.stream-title {
+    margin: 0;
+
+    & > a.internal {
+      background-color: transparent;
+      color: var(--dark);
+    }
+  }
+
+  & p.read-more {
+    margin: 0.75em 0 0 0;
+
+    & > a.internal {
+      background-color: transparent;
+    }
+  }
+
+  & nav.stream-pager {
+    display: flex;
+    justify-content: space-between;
+    margin: 1em 0 2em 0;
+
+    & > a.internal {
+      background-color: transparent;
+    }
+  }
+}
