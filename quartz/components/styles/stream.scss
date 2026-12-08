@@ -8,6 +8,17 @@
     }
   }
 
+  & .stream-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25em 0.75em;
+
+    & > ul.tags {
+      margin: 0;
+    }
+  }
+
   & p.meta > a.permalink {
     text-decoration: none;
   }

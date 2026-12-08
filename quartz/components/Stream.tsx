@@ -49,16 +49,29 @@ export default (() => {
                       </a>
                     </h2>
                   )}
-                  <p class="meta">
-                    {date &&
-                      (isPost ? (
-                        <Date date={date} locale={cfg.locale} />
-                      ) : (
-                        <a href={permalink} class="internal permalink">
+                  <div class="stream-meta">
+                    <p class="meta">
+                      {date &&
+                        (isPost ? (
                           <Date date={date} locale={cfg.locale} />
-                        </a>
-                      ))}
-                  </p>
+                        ) : (
+                          <a href={permalink} class="internal permalink">
+                            <Date date={date} locale={cfg.locale} />
+                          </a>
+                        ))}
+                    </p>
+                    {tags.length > 0 && (
+                      <ul class="tags">
+                        {tags.map((tag) => (
+                          <li>
+                            <a class="internal tag-link" href={href(`tags/${tag}` as FullSlug)}>
+                              {tag}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                   <div class="content-list-body">
                     {root
                       ? htmlToJsx(page.filePath!, rebaseEntry(root, page.slug!, slug))
@@ -70,17 +83,6 @@ export default (() => {
                         read more →
                       </a>
                     </p>
-                  )}
-                  {tags.length > 0 && (
-                    <ul class="tags">
-                      {tags.map((tag) => (
-                        <li>
-                          <a class="internal tag-link" href={href(`tags/${tag}` as FullSlug)}>
-                            {tag}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
                   )}
                 </article>
               </li>
